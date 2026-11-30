@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="BEYOND THE SURFACE — A portfolio showcasing three distinct website design directions for UK trades clients." />
+  <link rel="icon" href="data:," />
+  <title>BEYOND THE SURFACE — Website Design Portfolio for UK Trades</title>
+
+  <!-- Google Fonts: Fraunces (display), Inter (body), JetBrains Mono (metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       BEYOND THE SURFACE — Showcase Tokens & Reset
+       ============================================================ */
+    :root {
+      /* Color Palette (Contemporary British Craft) */
+      --color-limestone: oklch(96.3% 0.01 84.8); /* #F4EFE8 */
+      --color-parchment: oklch(92.4% 0.012 85.3); /* #E9E0D5 */
+      --color-espresso: oklch(14.3% 0.019 72.8); /* #29231F */
+      --color-terracotta: oklch(47.5% 0.088 35.8); /* #963D27 */
+      --color-olive: oklch(39.9% 0.046 130.6); /* #626B55 */
+      --color-forest: oklch(24% 0.038 128.5); /* #39443A */
+      --color-copper: oklch(52.7% 0.085 43.1); /* #B66A45 */
+      --color-ivory: oklch(97.2% 0.007 85.4); /* #F7F2EA */
+
+      --bg:      var(--color-limestone);
+      --surface: var(--color-ivory);
+      --fg:      var(--color-espresso);
+      --muted:   oklch(28% 0.015 70);
+      --border:  var(--color-parchment);
+      --accent:  var(--color-terracotta);
+
+      --font-display: 'Fraunces', 'DM Serif Display', Georgia, serif;
+      --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --font-mono:    'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --space-5: 48px;
+      --space-6: 64px;
+      --space-7: 96px;
+      --space-8: 120px;
+
+      --container-max: 1320px;
+      --container-pad: 24px;
+      --header-height: 72px;
+
+      --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img, video, svg { display: block; max-width: 100%; }
+
+    .container {
+      width: min(var(--container-max), calc(100% - (var(--container-pad) * 2)));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: inline-block;
+    }
+    .eyebrow--accent { color: var(--accent); }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+    }
+
+    h1 { font-size: clamp(40px, 6vw, 76px); }
+    h2 { font-size: clamp(32px, 4.5vw, 52px); }
+    h3 { font-size: clamp(24px, 3vw, 36px); }
+    h4 { font-size: 20px; }
+
+    /* Header */
+    .header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      height: var(--header-height);
+      background: color-mix(in oklab, var(--bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid color-mix(in oklab, var(--fg) 10%, transparent);
+      display: flex;
+      align-items: center;
+    }
+
+    .header__inner {
+      width: min(var(--container-max), calc(100% - (var(--container-pad) * 2)));
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo__badge {
+      padding: 2px 6px;
+      background: var(--fg);
+      color: var(--color-ivory);
+      font-size: 9px;
+      border-radius: 2px;
+    }
+
+    .nav { display: flex; align-items: center; gap: var(--space-4); }
+    .nav__list { display: flex; list-style: none; gap: var(--space-4); }
+    .nav__link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+    .nav__link:hover { color: var(--fg); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 24px;
+      border: 1px solid var(--fg);
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+    }
+    .btn--primary {
+      background: var(--fg);
+      color: var(--color-ivory);
+    }
+    .btn--primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .btn--outline {
+      border-color: color-mix(in oklab, var(--fg) 30%, transparent);
+    }
+    .btn--outline:hover {
+      border-color: var(--fg);
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: calc(var(--header-height) + 64px);
+      padding-bottom: var(--space-7);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+      align-items: center;
+    }
+
+    .hero__lead {
+      font-size: 18px;
+      color: var(--muted);
+      margin-top: var(--space-3);
+      max-width: 48ch;
+    }
+
+    .hero__actions {
+      display: flex;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .hero__card {
+      position: relative;
+      aspect-ratio: 16/10;
+      background: var(--color-espresso);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .hero__card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+    }
+
+    .hero__card-label {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: color-mix(in oklab, var(--color-espresso) 85%, transparent);
+      backdrop-filter: blur(8px);
+      color: var(--color-ivory);
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid color-mix(in oklab, var(--color-ivory) 20%, transparent);
+    }
+
+    /* Section layout */
+    .section {
+      padding-block: var(--space-7);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: var(--space-6);
+      max-width: 64ch;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      margin-top: var(--space-2);
+      font-size: 17px;
+    }
+
+    /* Styles presentation - Editorial Asymmetric composition */
+    .styles-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-7);
+    }
+
+    .style-item {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: var(--space-6);
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: var(--space-5);
+      position: relative;
+    }
+
+    .style-item:nth-child(even) {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+    .style-item:nth-child(even) .style-item__media {
+      order: 2;
+    }
+
+    .style-item__media {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: var(--color-parchment);
+      border: 1px solid var(--border);
+    }
+
+    .style-item__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s var(--ease-out);
+    }
+
+    .style-item:hover .style-item__media img {
+      transform: scale(1.03);
+    }
+
+    .style-item__meta {
+      display: flex;
+      gap: 8px;
+      margin-bottom: var(--space-2);
+    }
+
+    .style-item__pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .style-item__pill--accent {
+      background: var(--accent);
+      color: var(--color-ivory);
+      border-color: var(--accent);
+    }
+
+    .style-item__desc {
+      color: var(--muted);
+      margin-block: var(--space-3);
+    }
+
+    .style-item__specs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding-block: var(--space-3);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: var(--space-4);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .style-spec {
+      display: flex;
+      flex-direction: column;
+    }
+    .style-spec span:first-child { color: var(--muted); font-size: 10px; text-transform: uppercase; }
+    .style-spec span:last-child { font-weight: 500; }
+
+    .color-swatches {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.15);
+    }
+
+    /* About / Rationale section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+    }
+
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: var(--space-4);
+    }
+
+    .about-card__num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: var(--space-2);
+    }
+
+    .about-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: var(--space-2);
+    }
+
+    /* Enquiry form */
+    .enquiry-wrap {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: var(--space-6);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: var(--space-5);
+    }
+
+    .enquiry-info p { color: var(--muted); }
+
+    .form-group {
+      margin-bottom: var(--space-3);
+    }
+    .form-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 14px;
+      border-radius: 0;
+    }
+    .form-textarea { min-height: 110px; resize: vertical; }
+
+    .form-demo-note {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .form-success {
+      display: none;
+      padding: 14px;
+      background: color-mix(in oklab, var(--color-forest) 15%, transparent);
+      border: 1px solid var(--color-forest);
+      font-size: 13px;
+      margin-top: 14px;
+    }
+
+    /* Footer */
+    .footer {
+      padding-block: var(--space-6);
+      background: var(--color-espresso);
+      color: var(--color-ivory);
+      font-size: 13px;
+    }
+    .footer p { color: color-mix(in oklab, var(--color-ivory) 70%, transparent); }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 991px) {
+      .hero__grid,
+      .style-item,
+      .style-item:nth-child(even),
+      .enquiry-wrap {
+        grid-template-columns: 1fr;
+      }
+      .style-item:nth-child(even) .style-item__media {
+        order: initial;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .style-item { padding: var(--space-3); }
+      .enquiry-wrap { padding: var(--space-3); }
+      .nav__list { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="#top" class="logo">
+        BEYOND THE SURFACE <span class="logo__badge">PORTFOLIO</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <ul class="nav__list">
+          <li><a href="#styles" class="nav__link">Design Styles</a></li>
+          <li><a href="#about" class="nav__link">Approach</a></li>
+          <li><a href="#enquiry" class="nav__link">Discuss Project</a></li>
+        </ul>
+        <a href="#styles" class="btn btn--primary">Explore Styles</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero__grid">
+        <div>
+          <span class="eyebrow eyebrow--accent">TRADE WEBSITE DESIGN PORTFOLIO</span>
+          <h1>Three Website Directions for UK Trades</h1>
+          <p class="hero__lead">We design and build bespoke, high-performance static websites for UK trade specialists. Explore three distinct design personalities below to discover the right positioning for your brand.</p>
+          <div class="hero__actions">
+            <a href="#styles" class="btn btn--primary">Explore Design Styles</a>
+            <a href="#enquiry" class="btn btn--outline">Discuss Your Direction</a>
+          </div>
+        </div>
+        <div>
+          <div class="hero__card">
+            <video muted loop playsinline autoplay poster="assets/hero-poster.jpg">
+              <source src="assets/hero.mp4" type="video/mp4">
+            </video>
+            <div class="hero__card-label">Craft in Motion · Trade Showcase</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Three Design Directions -->
+  <section class="section" id="styles">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow eyebrow--accent">01 — THREE DISTINCT VISUAL PERSONALITIES</span>
+        <h2>Independent Design Directions</h2>
+        <p>Rather than pushing every client into a generic template, we offer three complete visual systems. Each direction has its own typography, color logic, container geometry, and interaction feel.</p>
+      </div>
+
+      <div class="styles-showcase">
+
+        <!-- Style 01: Architectural Modernism -->
+        <article class="style-item">
+          <div class="style-item__media">
+            <img src="assets/images/services/01-boiler-copper-pipework.jpg" alt="Architectural Modernism preview — copper pipework installation" loading="lazy">
+          </div>
+          <div>
+            <div class="style-item__meta">
+              <span class="style-item__pill style-item__pill--accent">STYLE 01</span>
+              <span class="style-item__pill">ARCHITECTURAL MODERNISM</span>
+            </div>
+            <h3>Structural Clarity &amp; Minimalist Elegance</h3>
+            <p class="style-item__desc">Built for high-end residential installers and architectural contractors. Emphasizes clean lines, generous white space, strict geometric grid structure, and quiet authority.</p>
+
+            <div class="style-item__specs">
+              <div class="style-spec">
+                <span>Palette</span>
+                <div class="color-swatches">
+                  <span class="swatch" style="background:#F4EFE8;" title="Limestone"></span>
+                  <span class="swatch" style="background:#E9E0D5;" title="Parchment"></span>
+                  <span class="swatch" style="background:#963D27;" title="Terracotta"></span>
+                  <span class="swatch" style="background:#29231F;" title="Espresso"></span>
+                </div>
+              </div>
+              <div class="style-spec">
+                <span>Layout &amp; Container</span>
+                <span>1280px · 76px Header</span>
+              </div>
+              <div class="style-spec">
+                <span>Typography</span>
+                <span>Fraunces + Inter</span>
+              </div>
+              <div class="style-spec">
+                <span>Interaction Focus</span>
+                <span>Grid Precision</span>
+              </div>
+            </div>
+
+            <a href="styles/architectural-modernism.html" class="btn btn--primary">View Complete Preview →</a>
+          </div>
+        </article>
+
+        <!-- Style 02: Modern Trade Premium -->
+        <article class="style-item">
+          <div class="style-item__media">
+            <img src="assets/images/services/03-walk-in-shower.jpg" alt="Modern Trade Premium preview — modern bathroom renovation" loading="lazy">
+          </div>
+          <div>
+            <div class="style-item__meta">
+              <span class="style-item__pill style-item__pill--accent">STYLE 02</span>
+              <span class="style-item__pill">MODERN TRADE PREMIUM</span>
+            </div>
+            <h3>Trustworthy Craftsmanship &amp; Polished UI</h3>
+            <p class="style-item__desc">Designed for established trade companies seeking clear service breakdowns, instant enquiry pathways, and strong customer reassurance with zero fluff.</p>
+
+            <div class="style-item__specs">
+              <div class="style-spec">
+                <span>Palette</span>
+                <div class="color-swatches">
+                  <span class="swatch" style="background:#F7F2EA;" title="Ivory"></span>
+                  <span class="swatch" style="background:#FFFFFF;" title="White"></span>
+                  <span class="swatch" style="background:#963D27;" title="Terracotta"></span>
+                  <span class="swatch" style="background:#39443A;" title="Forest"></span>
+                </div>
+              </div>
+              <div class="style-spec">
+                <span>Layout &amp; Container</span>
+                <span>1320px · 72px Header</span>
+              </div>
+              <div class="style-spec">
+                <span>Typography</span>
+                <span>Fraunces + Inter</span>
+              </div>
+              <div class="style-spec">
+                <span>Interaction Focus</span>
+                <span>Category Service Cards</span>
+              </div>
+            </div>
+
+            <a href="styles/modern-trade-premium.html" class="btn btn--primary">View Complete Preview →</a>
+          </div>
+        </article>
+
+        <!-- Style 03: Experimental Craft -->
+        <article class="style-item">
+          <div class="style-item__media">
+            <img src="assets/images/gallery/01-heating-system-installation.jpg" alt="Experimental Craft preview — heating plant installation" loading="lazy">
+          </div>
+          <div>
+            <div class="style-item__meta">
+              <span class="style-item__pill style-item__pill--accent">STYLE 03</span>
+              <span class="style-item__pill">EXPERIMENTAL CRAFT</span>
+            </div>
+            <h3>Narrative Precision &amp; Detail Storytelling</h3>
+            <p class="style-item__desc">Tailored for artisan craftspeople and master trades who want to show the work behind the finish. Features timeline routes, copper indicators, and expandable project narration.</p>
+
+            <div class="style-item__specs">
+              <div class="style-spec">
+                <span>Palette</span>
+                <div class="color-swatches">
+                  <span class="swatch" style="background:#E9E0D5;" title="Parchment"></span>
+                  <span class="swatch" style="background:#F4EFE8;" title="Limestone"></span>
+                  <span class="swatch" style="background:#B66A45;" title="Copper"></span>
+                  <span class="swatch" style="background:#29231F;" title="Espresso"></span>
+                </div>
+              </div>
+              <div class="style-spec">
+                <span>Layout &amp; Container</span>
+                <span>1360px · 68px Header</span>
+              </div>
+              <div class="style-spec">
+                <span>Typography</span>
+                <span>Fraunces + JetBrains Mono</span>
+              </div>
+              <div class="style-spec">
+                <span>Interaction Focus</span>
+                <span>Timeline Process &amp; Stories</span>
+              </div>
+            </div>
+
+            <a href="styles/experimental-craft.html" class="btn btn--primary">View Complete Preview →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Why Style Choice Matters -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow eyebrow--accent">02 — TAILORED TRADE POSITIONING</span>
+        <h2>Why Purpose-Built Trade Design Matters</h2>
+        <p>A high-end bathroom specialist needs a different web presence than an emergency plumber. Our three directions address distinct market positions.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-card__num">01 / POSITIONING</div>
+          <h4>Match Your Target Market</h4>
+          <p>Whether you target luxury homeowners, commercial project managers, or local residents, your visual language sets expectations before the first phone call.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card__num">02 / CLARITY</div>
+          <h4>Clarity Over Theatre</h4>
+          <p>UK trade clients value transparent scopes, clear service descriptions, and tidy working practices. We highlight real capability without unnecessary jargon.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card__num">03 / PERFORMANCE</div>
+          <h4>Static Cloudflare Deployment</h4>
+          <p>Built with zero heavy JS frameworks. Instant sub-second page loads, ultra-secure hosting, and perfect responsive behavior across all mobile devices.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Portfolio Enquiry -->
+  <section class="section" id="enquiry">
+    <div class="container">
+      <div class="enquiry-wrap">
+        <div class="enquiry-info">
+          <span class="eyebrow eyebrow--accent">03 — PORTFOLIO ENQUIRY</span>
+          <h2>Discuss Your Preferred Direction</h2>
+          <p>Interested in applying one of these design styles to your trade business? Tell us about your business and which visual direction caught your eye.</p>
+          <div style="margin-top: 24px; font-family: var(--font-mono); font-size: 12px; color: var(--muted);">
+            <div><strong>Demonstration Notice:</strong></div>
+            <div>This portfolio presents sample design concepts. All previews and forms operate in demonstration mode.</div>
+          </div>
+        </div>
+
+        <form id="portfolio-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="name">Your Name</label>
+            <input type="text" id="name" name="name" class="form-input" placeholder="e.g. Alex Morgan" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact">Email or Phone</label>
+            <input type="text" id="contact" name="contact" class="form-input" placeholder="alex@example.co.uk or 07123 456789" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="style-select">Preferred Design Direction</label>
+            <select id="style-select" name="style" class="form-select" required>
+              <option value="">Select a design style</option>
+              <option value="architectural">Style 01 — Architectural Modernism</option>
+              <option value="premium">Style 02 — Modern Trade Premium</option>
+              <option value="craft">Style 03 — Experimental Craft</option>
+              <option value="not-sure">Not sure yet — need advice</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">About Your Trade Business</label>
+            <textarea id="message" name="message" class="form-textarea" placeholder="Tell us about your trade, location, and what you need from a website..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary" style="width: 100%;">Submit Portfolio Enquiry</button>
+          <p class="form-demo-note">Interactive demonstration — form validates locally without sending external data.</p>
+          <div class="form-success" id="form-success">
+            <strong>Enquiry demo validated!</strong> In a production setup, this would submit your chosen design direction directly to our team.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong>BEYOND THE SURFACE</strong> — Trade Website Design Portfolio
+        </div>
+        <p>&copy; 2026 BEYOND THE SURFACE. All three design directions are illustrative demonstrations for UK trade clients.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Demo Form validation
+      var form = document.getElementById('portfolio-form');
+      var successMsg = document.getElementById('form-success');
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = document.getElementById('name').value.trim();
+          var contact = document.getElementById('contact').value.trim();
+          var style = document.getElementById('style-select').value;
+
+          if (name.length < 2 || contact.length < 5 || !style) {
+            alert('Please fill in your name, contact detail, and preferred style.');
+            return;
+          }
+
+          if (successMsg) {
+            successMsg.style.display = 'block';
+            form.reset();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

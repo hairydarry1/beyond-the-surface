@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "beyond-the-surface/portfolio/index.html",
+  "entry": "beyond-the-surface/portfolio/index.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-30T14:17:52.661Z",
+  "updatedAt": "2026-11-30T14:17:52.661Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

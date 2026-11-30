@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "beyond-the-surface/portfolio/styles/experimental-craft.html",
+  "entry": "beyond-the-surface/portfolio/styles/experimental-craft.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-30T14:19:34.529Z",
+  "updatedAt": "2026-11-30T14:19:34.529Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "beyond-the-surface/standalone/index.html",
+  "entry": "beyond-the-surface/standalone/index.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-30T14:19:14.137Z",
+  "updatedAt": "2026-11-30T14:19:14.137Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}
