@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="BEYOND THE SURFACE — Modern Trade Premium. A portfolio website design direction for UK trades clients. Premium materials, trustworthy craftsmanship and refined polish." />
+  <meta name="description" content="BEYOND THE SURFACE — Architectural Modernism. A portfolio website design direction for UK trades clients. Clean lines, structural clarity, and contemporary British craft." />
   <link rel="icon" href="data:," />
-  <title>BEYOND THE SURFACE — Modern Trade Premium</title>
+  <title>BEYOND THE SURFACE — Architectural Modernism</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -17,11 +17,11 @@
       --espresso: oklch(14.3% 0.019 72.8);
       --terracotta: oklch(47.5% 0.088 35.8);
       --copper: oklch(52.7% 0.085 43.1);
-      --forest: oklch(24% 0.038 128.5);
-      --bg: var(--ivory);
-      --surface: #ffffff;
+      --olive: oklch(39.9% 0.046 130.6);
+      --bg: var(--limestone);
+      --surface: var(--ivory);
       --fg: var(--espresso);
-      --muted: oklch(38% 0.014 70);
+      --muted: oklch(36% 0.014 70);
       --border: var(--parchment);
       --accent: var(--terracotta);
       --font-display: 'Fraunces', 'DM Serif Display', Georgia, serif;
@@ -35,216 +35,272 @@
       --space-6: 64px;
       --space-7: 96px;
       --space-8: 120px;
-      --container: 1320px;
-      --header-height: 72px;
+      --container: 1280px;
+      --header-height: 76px;
       --ease: cubic-bezier(.22,.61,.36,1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
     a { color: inherit; text-decoration: none; }
     img, video, svg { display: block; max-width: 100%; }
     button, input, select, textarea { font: inherit; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    ::selection { background: var(--accent); color: #fff; }
+    ::selection { background: var(--accent); color: var(--ivory); }
     .portfolio-nav { margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--border); }
     .portfolio-nav__link { color: var(--muted); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; display: inline-block; margin-top: var(--space-2); }
     .portfolio-nav__link:hover { color: var(--fg); }
 
     .container { width: min(var(--container), calc(100% - 64px)); margin-inline: auto; }
-    .eyebrow, .label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-    .label--light { color: color-mix(in oklab, #fff 68%, transparent); }
-    .display { font-family: var(--font-display); letter-spacing: -.025em; line-height: 1.02; text-wrap: balance; }
+    .eyebrow, .label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.5;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .label--accent { color: var(--accent); }
+    .display {
+      font-family: var(--font-display);
+      font-weight: 400;
+      letter-spacing: -.025em;
+      line-height: 1.04;
+      text-wrap: balance;
+    }
     .section { padding-block: var(--space-8); }
-    .section-head { display: grid; grid-template-columns: 1fr minmax(0, 480px); gap: var(--space-6); align-items: end; margin-bottom: var(--space-6); }
-    .section-head h2 { margin-top: var(--space-3); font-size: clamp(2.6rem, 4.5vw, 4.6rem); }
-    .section-head p { color: var(--muted); }
+    .section__head { display: flex; justify-content: space-between; align-items: end; gap: var(--space-5); margin-bottom: var(--space-6); }
+    .section__head h2 { font-size: clamp(2.25rem, 4vw, 4rem); max-width: 16ch; }
+    .section__head p { max-width: 46ch; color: var(--muted); }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border: 1px solid var(--fg); border-radius: 2px; background: transparent; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: transform .2s var(--ease), background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 22px;
+      border: 1px solid var(--fg);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: transform .2s var(--ease), background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+    }
     .btn:hover { transform: translateY(-2px); }
-    .btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn--primary { background: var(--accent); border-color: var(--accent); color: var(--ivory); }
     .btn--primary:hover { background: var(--copper); border-color: var(--copper); }
-    .btn--light { background: #fff; border-color: #fff; color: var(--espresso); }
-    .btn--light:hover { background: var(--limestone); }
+    .btn--ghost { background: transparent; color: var(--fg); border-color: color-mix(in oklab, var(--fg) 35%, transparent); }
 
-    .header { position: fixed; inset: 0 0 auto; z-index: 60; height: var(--header-height); display: flex; align-items: center; background: color-mix(in oklab, var(--ivory) 92%, transparent); border-bottom: 1px solid color-mix(in oklab, var(--espresso) 10%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      height: var(--header-height);
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid transparent;
+      transition: background .3s var(--ease), border-color .3s var(--ease), backdrop-filter .3s var(--ease);
+    }
+    .header.is-scrolled {
+      background: color-mix(in oklab, var(--limestone) 88%, transparent);
+      border-color: color-mix(in oklab, var(--espresso) 12%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
     .header__inner { width: min(var(--container), calc(100% - 64px)); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
-    .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
-    .logo__bar { width: 4px; height: 26px; background: var(--accent); }
+    .logo { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    .logo__mark { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid currentColor; }
+    .logo__mark svg { width: 16px; height: 16px; }
     .nav { display: flex; align-items: center; gap: var(--space-5); }
     .nav__list { display: flex; align-items: center; gap: var(--space-4); list-style: none; }
-    .nav__link { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .nav__link { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); transition: color .2s var(--ease); }
     .nav__link:hover { color: var(--fg); }
     .nav__cta { min-height: 44px; padding-inline: 18px; }
-    .nav__toggle { display: none; width: 44px; height: 44px; border: 1px solid color-mix(in oklab, var(--fg) 24%, transparent); background: transparent; cursor: pointer; position: relative; }
-    .nav__toggle span, .nav__toggle span::before, .nav__toggle span::after { position: absolute; left: 12px; width: 18px; height: 1px; background: var(--fg); transition: transform .25s var(--ease), opacity .25s var(--ease); }
-    .nav__toggle span { top: 21px; }
-    .nav__toggle span::before { content: ''; top: -6px; }
-    .nav__toggle span::after { content: ''; top: 6px; }
-    .nav__toggle[aria-expanded="true"] span { background: transparent; }
-    .nav__toggle[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
-    .nav__toggle[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
+    .nav__toggle { display: none; width: 44px; height: 44px; border: 1px solid color-mix(in oklab, var(--fg) 25%, transparent); background: transparent; cursor: pointer; position: relative; }
+    .nav__toggle-icon, .nav__toggle-icon::before, .nav__toggle-icon::after { position: absolute; width: 18px; height: 1px; background: var(--fg); left: 12px; transition: transform .25s var(--ease), opacity .25s var(--ease); }
+    .nav__toggle-icon { top: 21px; }
+    .nav__toggle-icon::before { content: ''; top: -6px; left: 0; }
+    .nav__toggle-icon::after { content: ''; top: 6px; left: 0; }
+    .nav__toggle[aria-expanded="true"] .nav__toggle-icon { background: transparent; }
+    .nav__toggle[aria-expanded="true"] .nav__toggle-icon::before { transform: translateY(6px) rotate(45deg); }
+    .nav__toggle[aria-expanded="true"] .nav__toggle-icon::after { transform: translateY(-6px) rotate(-45deg); }
     .nav__drawer { display: none; }
 
-    .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding: calc(var(--header-height) + 40px) 0 var(--space-6); background: var(--espresso); overflow: hidden; }
+    .hero { min-height: 100svh; display: grid; grid-template-columns: .92fr 1.08fr; padding-top: var(--header-height); background: var(--bg); }
+    .hero__content { display: flex; flex-direction: column; justify-content: center; padding: var(--space-7) clamp(32px, 5vw, 88px); border-right: 1px solid var(--border); }
+    .hero__eyebrow { display: inline-flex; align-items: center; gap: 12px; margin-bottom: var(--space-5); }
+    .hero__eyebrow::before { content: ''; width: 42px; height: 1px; background: var(--accent); }
+    .hero__title { font-size: clamp(3.4rem, 6.2vw, 6.6rem); max-width: 11ch; }
+    .hero__tagline { margin-top: var(--space-4); max-width: 38ch; font-size: 18px; color: var(--muted); }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--space-5); }
+    .hero__meta { display: flex; gap: var(--space-4); margin-top: var(--space-6); padding-top: var(--space-3); border-top: 1px solid var(--border); }
+    .hero__meta span { max-width: 20ch; }
+    .hero__media { position: relative; min-height: 60vh; overflow: hidden; background: var(--espresso); }
     .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .hero__video--mobile { display: none; }
-    .hero__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,27,24,.82) 0%, rgba(20,27,24,.52) 48%, rgba(20,27,24,.16) 100%); }
-    .hero__inner { position: relative; z-index: 2; width: min(var(--container), calc(100% - 64px)); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 720px) 240px; gap: var(--space-6); align-items: end; color: #fff; }
-    .hero__panel { padding: clamp(28px, 4vw, 56px); background: color-mix(in oklab, var(--forest) 88%, transparent); border: 1px solid color-mix(in oklab, #fff 22%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-    .hero__eyebrow { display: flex; align-items: center; gap: 12px; color: color-mix(in oklab, #fff 72%, transparent); }
-    .hero__eyebrow::before { content: ''; width: 34px; height: 4px; background: var(--copper); }
-    .hero__title { margin-top: var(--space-4); font-size: clamp(3.2rem, 6.6vw, 6.4rem); }
-    .hero__copy { margin-top: var(--space-3); max-width: 46ch; color: color-mix(in oklab, #fff 76%, transparent); font-size: 18px; }
-    .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--space-5); }
-    .hero__side { border-top: 2px solid var(--copper); padding-top: 16px; color: #fff; }
-    .hero__side p { margin-top: 12px; font-size: 14px; color: color-mix(in oklab, #fff 74%, transparent); }
-    .hero__ticker { position: absolute; z-index: 2; right: 32px; top: calc(var(--header-height) + 32px); writing-mode: vertical-rl; color: color-mix(in oklab, #fff 72%, transparent); font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+    .hero__media::after { content: ''; position: absolute; inset: 0; background: rgba(41,35,31,.18); pointer-events: none; }
+    .hero__plate { position: absolute; inset: auto 32px 32px auto; z-index: 1; padding: 14px 18px; background: color-mix(in oklab, var(--limestone) 92%, transparent); backdrop-filter: blur(10px); font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .hero__vertical { position: absolute; z-index: 1; left: 28px; bottom: 32px; writing-mode: vertical-rl; transform: rotate(180deg); color: rgba(255,255,255,.72); font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
 
-    .services { background: var(--surface); }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-    .filter { min-height: 40px; padding: 0 14px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease); }
-    .filter.is-active, .filter:hover { background: var(--fg); border-color: var(--fg); color: #fff; }
-    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
-    .service-card { background: var(--surface); display: flex; flex-direction: column; min-width: 0; transition: opacity .25s var(--ease), transform .25s var(--ease); }
-    .service-card.is-hidden { display: none; }
-    .service-card__media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--parchment); }
-    .service-card__media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.86); transition: transform .5s var(--ease); }
-    .service-card:hover .service-card__media img { transform: scale(1.03); }
-    .service-card__body { flex: 1; padding: var(--space-4); display: flex; flex-direction: column; gap: 12px; }
-    .service-card__tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-    .service-card h3 { font-family: var(--font-display); font-size: 1.75rem; letter-spacing: -.02em; line-height: 1.15; }
-    .service-card p { color: var(--muted); font-size: 14px; }
-    .service-card__link { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; border-top: 1px solid var(--border); padding-top: 14px; }
-    .service-card__link span { color: var(--accent); }
+    .services__layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-7); }
+    .services__intro { position: sticky; top: calc(var(--header-height) + 32px); align-self: start; }
+    .services__intro h2 { margin-top: var(--space-3); font-size: clamp(2.2rem, 3.6vw, 3.4rem); }
+    .services__intro p { margin-top: var(--space-3); color: var(--muted); max-width: 34ch; }
+    .service-list { border-top: 1px solid var(--fg); }
+    .service-row { display: grid; grid-template-columns: 52px 190px minmax(0, 1fr) 132px; gap: var(--space-4); align-items: center; padding-block: var(--space-3); border-bottom: 1px solid var(--border); transition: background .25s var(--ease), padding .25s var(--ease); }
+    .service-row:hover { background: color-mix(in oklab, var(--parchment) 55%, transparent); padding-inline: 12px; }
+    .service-row__num { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+    .service-row__image { width: 190px; height: 124px; object-fit: cover; filter: saturate(.82); }
+    .service-row__title { font-family: var(--font-display); font-size: clamp(1.55rem, 2.2vw, 2.1rem); letter-spacing: -.015em; line-height: 1.15; }
+    .service-row__desc { margin-top: 8px; max-width: 48ch; font-size: 14px; color: var(--muted); }
+    .service-row__link { justify-self: end; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid var(--fg); padding-bottom: 4px; white-space: nowrap; }
+    .service-row__link:hover { color: var(--accent); border-color: var(--accent); }
 
-    .process { background: var(--forest); color: #fff; }
-    .process .section-head h2 { color: #fff; }
-    .process .section-head p { color: color-mix(in oklab, #fff 70%, transparent); }
-    .process .eyebrow { color: color-mix(in oklab, #fff 62%, transparent); }
-    .process__layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--space-7); }
-    .process__aside { border-left: 3px solid var(--copper); padding-left: var(--space-3); }
-    .process__aside p { margin-top: var(--space-3); color: color-mix(in oklab, #fff 70%, transparent); max-width: 32ch; }
-    .process__list { border-top: 1px solid color-mix(in oklab, #fff 26%, transparent); }
-    .process-item { display: grid; grid-template-columns: 80px minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-4); align-items: start; padding-block: var(--space-4); border-bottom: 1px solid color-mix(in oklab, #fff 18%, transparent); }
-    .process-item__num { font-family: var(--font-mono); font-size: 12px; color: var(--copper); }
-    .process-item h3 { font-family: var(--font-display); font-size: 1.8rem; letter-spacing: -.02em; }
-    .process-item p { color: color-mix(in oklab, #fff 72%, transparent); font-size: 14px; }
+    .process { background: var(--surface); border-block: 1px solid var(--border); }
+    .process__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--space-7); }
+    .process__intro h2 { margin-top: var(--space-3); font-size: clamp(2.4rem, 4vw, 4rem); max-width: 13ch; }
+    .process__intro p { margin-top: var(--space-3); color: var(--muted); max-width: 42ch; }
+    .process__steps { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--fg); border-left: 1px solid var(--border); }
+    .process-step { min-height: 210px; padding: var(--space-4); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .process-step__num { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+    .process-step h3 { margin-top: var(--space-5); font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -.015em; }
+    .process-step p { margin-top: 10px; font-size: 14px; color: var(--muted); max-width: 34ch; }
 
-    .work__feature { display: grid; grid-template-columns: 1.1fr .9fr; border: 1px solid var(--border); background: var(--surface); margin-bottom: var(--space-4); }
-    .work__feature img { width: 100%; height: 100%; min-height: 520px; object-fit: cover; filter: saturate(.84); }
-    .work__feature-body { padding: clamp(32px, 5vw, 72px); display: flex; flex-direction: column; justify-content: space-between; }
-    .work__feature-body h3 { margin-top: var(--space-3); font-family: var(--font-display); font-size: clamp(2rem, 3vw, 3rem); letter-spacing: -.02em; line-height: 1.1; }
-    .work__feature-body p { margin-top: var(--space-3); color: var(--muted); max-width: 42ch; }
-    .work__note { margin-top: var(--space-4); font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-    .work__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
-    .work-card { position: relative; min-width: 0; }
-    .work-card__media { aspect-ratio: 3 / 4; overflow: hidden; background: var(--parchment); }
-    .work-card img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.82); transition: transform .5s var(--ease); }
-    .work-card:hover img { transform: scale(1.025); }
-    .work-card__caption { position: absolute; inset: auto 0 0; padding: 20px; background: color-mix(in oklab, var(--espresso) 78%, transparent); color: #fff; }
-    .work-card__caption h3 { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: -.01em; }
-    .work-card__caption p { margin-top: 4px; font-family: var(--font-mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in oklab, #fff 70%, transparent); }
+    .gallery__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-5) var(--space-4); align-items: start; }
+    .plate { min-width: 0; }
+    .plate__frame { overflow: hidden; background: var(--parchment); }
+    .plate img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.82) contrast(1.02); transition: transform .6s var(--ease); }
+    .plate:hover img { transform: scale(1.025); }
+    .plate__caption { display: flex; gap: var(--space-3); padding-top: 14px; border-top: 1px solid var(--fg); margin-top: 14px; }
+    .plate__index { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+    .plate__title { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: -.01em; }
+    .plate__note { margin-top: 4px; font-size: 13px; color: var(--muted); }
+    .plate--one { grid-column: 1 / 8; }
+    .plate--one .plate__frame { aspect-ratio: 4 / 5; }
+    .plate--two { grid-column: 8 / 13; margin-top: 120px; }
+    .plate--two .plate__frame { aspect-ratio: 3 / 4; }
+    .plate--three { grid-column: 2 / 6; }
+    .plate--three .plate__frame { aspect-ratio: 3 / 4; }
+    .plate--four { grid-column: 6 / 12; margin-top: 72px; }
+    .plate--four .plate__frame { aspect-ratio: 16 / 10; }
 
-    .about { background: var(--limestone); border-block: 1px solid var(--border); }
-    .about__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: var(--space-7); align-items: center; }
-    .about__media { position: relative; }
-    .about__media img { width: 100%; min-height: 540px; object-fit: cover; filter: saturate(.84); }
-    .about__tag { position: absolute; left: -24px; bottom: 32px; padding: 14px 18px; background: var(--espresso); color: #fff; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
-    .about__quote { font-family: var(--font-display); font-size: clamp(2.4rem, 4.2vw, 4rem); letter-spacing: -.025em; line-height: 1.08; }
-    .about__copy { margin-top: var(--space-4); max-width: 54ch; color: var(--muted); font-size: 18px; }
-    .about__list { margin-top: var(--space-5); display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
-    .about__list div { background: var(--limestone); padding: var(--space-3); }
-    .about__list span { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; color: var(--accent); }
-    .about__list strong { display: block; margin-top: 8px; font-family: var(--font-display); font-size: 1.2rem; font-weight: 400; }
+    .about { background: var(--surface); border-top: 1px solid var(--border); }
+    .about__grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: var(--space-7); align-items: center; }
+    .about__image { min-height: 560px; overflow: hidden; }
+    .about__image img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.84); }
+    .about__content h2 { margin-top: var(--space-3); font-size: clamp(2.4rem, 4.2vw, 4.2rem); }
+    .about__intro { margin-top: var(--space-4); font-size: 18px; max-width: 48ch; }
+    .about__principles { margin-top: var(--space-6); border-top: 1px solid var(--fg); }
+    .principle { display: grid; grid-template-columns: 56px 1fr; gap: var(--space-3); padding-block: var(--space-3); border-bottom: 1px solid var(--border); }
+    .principle__num { font-family: var(--font-mono); font-size: 11px; color: var(--muted); padding-top: 6px; }
+    .principle h3 { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: -.01em; }
+    .principle p { margin-top: 6px; font-size: 14px; color: var(--muted); max-width: 46ch; }
+    .about__cta { display: inline-flex; align-items: center; gap: 10px; margin-top: var(--space-5); font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid var(--accent); padding-bottom: 6px; color: var(--accent); }
 
-    .contact { background: var(--espresso); color: #fff; }
-    .contact__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: var(--space-8); }
-    .contact .eyebrow, .contact .label { color: color-mix(in oklab, #fff 62%, transparent); }
-    .contact h2 { margin-top: var(--space-3); font-size: clamp(2.8rem, 5vw, 5rem); }
-    .contact__intro { margin-top: var(--space-3); max-width: 42ch; color: color-mix(in oklab, #fff 72%, transparent); }
-    .contact__details { margin-top: var(--space-6); display: grid; gap: 1px; background: color-mix(in oklab, #fff 18%, transparent); border: 1px solid color-mix(in oklab, #fff 18%, transparent); }
-    .contact__detail { background: var(--espresso); padding: var(--space-3); }
-    .contact__detail strong { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: .04em; }
-    .form-panel { background: #fff; color: var(--fg); padding: clamp(28px, 4vw, 56px); border-top: 4px solid var(--accent); }
-    .form-panel h3 { font-family: var(--font-display); font-size: 2rem; letter-spacing: -.02em; }
-    .form-panel__intro { margin-top: 8px; color: var(--muted); font-size: 14px; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); margin-top: var(--space-5); }
-    .form__group { display: flex; flex-direction: column; gap: 8px; }
-    .form__group--wide { grid-column: 1 / -1; }
-    .form__label { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-    .form__input, .form__select, .form__textarea { width: 100%; padding: 14px; border: 1px solid var(--border); border-radius: 0; background: var(--bg); color: var(--fg); }
-    .form__textarea { min-height: 130px; resize: vertical; }
-    .form__error { display: none; color: var(--accent); font-size: 12px; }
+    .contact { background: var(--espresso); color: var(--ivory); }
+    .contact__grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: var(--space-8); }
+    .contact .eyebrow, .contact .label { color: color-mix(in oklab, var(--ivory) 62%, transparent); }
+    .contact__info h2 { margin-top: var(--space-3); font-size: clamp(2.6rem, 4.5vw, 4.6rem); color: var(--ivory); }
+    .contact__intro { margin-top: var(--space-3); max-width: 38ch; color: color-mix(in oklab, var(--ivory) 72%, transparent); }
+    .contact__details { margin-top: var(--space-6); border-top: 1px solid color-mix(in oklab, var(--ivory) 28%, transparent); }
+    .contact__detail { display: grid; grid-template-columns: 140px 1fr; gap: var(--space-3); padding-block: 18px; border-bottom: 1px solid color-mix(in oklab, var(--ivory) 18%, transparent); }
+    .contact__detail-value { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; }
+    .contact__phone { display: inline-flex; align-items: center; gap: 10px; margin-top: var(--space-5); padding-bottom: 8px; border-bottom: 1px solid var(--copper); color: var(--ivory); font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .contact__phone svg { width: 18px; height: 18px; color: var(--copper); }
+    .form { padding-top: var(--space-6); }
+    .form__row { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+    .form__group { margin-bottom: var(--space-4); }
+    .form__label { display: block; margin-bottom: 8px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: color-mix(in oklab, var(--ivory) 66%, transparent); }
+    .form__input, .form__select, .form__textarea { width: 100%; padding: 14px 0; border: 0; border-bottom: 1px solid color-mix(in oklab, var(--ivory) 32%, transparent); border-radius: 0; background: transparent; color: var(--ivory); }
+    .form__select option { color: var(--espresso); }
+    .form__textarea { min-height: 120px; resize: vertical; }
+    .form__input::placeholder, .form__textarea::placeholder { color: color-mix(in oklab, var(--ivory) 42%, transparent); }
+    .form__error { display: none; margin-top: 6px; font-size: 12px; color: oklch(72% 0.14 35); }
     .form__group.has-error .form__error { display: block; }
-    .form__group.has-error .form__input, .form__group.has-error .form__select, .form__group.has-error .form__textarea { border-color: var(--accent); }
-    .form__submit { margin-top: var(--space-4); width: 100%; }
-    .form__success { display: none; margin-top: var(--space-3); padding: 14px; border: 1px solid var(--border); font-size: 14px; }
+    .form__group.has-error .form__input, .form__group.has-error .form__select, .form__group.has-error .form__textarea { border-color: oklch(72% 0.14 35); }
+    .form__submit { margin-top: var(--space-2); width: 100%; }
+    .form__success { display: none; margin-top: var(--space-3); padding: 14px 16px; border: 1px solid color-mix(in oklab, var(--ivory) 30%, transparent); font-size: 14px; }
     .form__success.is-visible { display: block; }
-    .form__disclaimer { margin-top: var(--space-3); font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .form__disclaimer { margin-top: var(--space-3); font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: color-mix(in oklab, var(--ivory) 52%, transparent); }
 
-    .footer { background: var(--espresso); color: color-mix(in oklab, #fff 70%, transparent); border-top: 1px solid color-mix(in oklab, #fff 18%, transparent); padding-block: var(--space-6); }
-    .footer__grid { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: var(--space-5); }
-    .footer .logo { color: #fff; }
-    .footer__brand p { margin-top: var(--space-3); max-width: 36ch; font-size: 14px; }
-    .footer h4 { margin-bottom: 14px; color: #fff; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .footer { background: var(--espresso); color: color-mix(in oklab, var(--ivory) 72%, transparent); border-top: 1px solid color-mix(in oklab, var(--ivory) 18%, transparent); padding-block: var(--space-6); }
+    .footer__grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: var(--space-5); }
+    .footer .logo { color: var(--ivory); }
+    .footer__brand p { margin-top: var(--space-3); max-width: 34ch; font-size: 14px; }
+    .footer h4 { margin-bottom: 14px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ivory); }
     .footer ul { list-style: none; display: grid; gap: 8px; font-size: 13px; }
-    .footer__bottom { display: flex; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-6); padding-top: var(--space-3); border-top: 1px solid color-mix(in oklab, #fff 18%, transparent); font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+    .footer a:hover { color: var(--ivory); }
+    .footer__bottom { display: flex; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-6); padding-top: var(--space-3); border-top: 1px solid color-mix(in oklab, var(--ivory) 18%, transparent); font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
 
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
     .reveal.is-visible { opacity: 1; transform: none; }
 
     @media (max-width: 1100px) {
-      .hero__inner { grid-template-columns: 1fr 200px; }
-      .service-grid, .work__row { grid-template-columns: repeat(2, 1fr); }
-      .process__layout { grid-template-columns: 220px 1fr; gap: var(--space-5); }
-      .process-item { grid-template-columns: 56px 1fr; }
-      .process-item p { grid-column: 2; }
+      .service-row { grid-template-columns: 44px 150px minmax(0, 1fr) 110px; gap: var(--space-3); }
+      .service-row__image { width: 150px; height: 108px; }
+      .services__layout, .process__grid, .about__grid, .contact__grid { gap: var(--space-5); }
+      .hero__content { padding-inline: var(--space-5); }
+      .gallery__grid { gap: var(--space-4); }
     }
 
     @media (max-width: 900px) {
-      .container, .header__inner, .hero__inner { width: min(var(--container), calc(100% - 40px)); }
+      .container, .header__inner { width: min(var(--container), calc(100% - 40px)); }
       .nav { display: none; }
       .nav__toggle { display: block; }
-      .nav__drawer { display: grid; position: absolute; top: var(--header-height); left: 0; right: 0; padding: var(--space-4) 20px; background: var(--ivory); border-bottom: 1px solid var(--border); gap: 14px; opacity: 0; transform: translateY(-12px); pointer-events: none; transition: opacity .25s var(--ease), transform .25s var(--ease); }
+      .nav__drawer { display: grid; position: absolute; top: var(--header-height); left: 0; right: 0; padding: var(--space-4) 20px var(--space-5); background: var(--limestone); border-bottom: 1px solid var(--border); gap: var(--space-3); transform: translateY(-12px); opacity: 0; pointer-events: none; transition: opacity .25s var(--ease), transform .25s var(--ease); }
       .nav__drawer.is-open { opacity: 1; transform: none; pointer-events: auto; }
-      .nav__drawer ul { display: grid; gap: 14px; list-style: none; }
-      .nav__drawer .nav__link { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-      .nav__drawer .btn { justify-self: start; }
-      .hero__inner { grid-template-columns: 1fr; }
-      .hero__side { display: none; }
-      .hero__panel { max-width: 760px; }
-      .section-head { grid-template-columns: 1fr; gap: var(--space-3); }
-      .process__layout, .about__grid, .contact__grid { grid-template-columns: 1fr; }
-      .work__feature { grid-template-columns: 1fr; }
-      .work__feature img { min-height: 380px; }
+      .nav__drawer .nav__list { display: grid; gap: 14px; }
+      .nav__drawer .nav__link { font-size: 13px; }
+      .nav__drawer .nav__cta { justify-self: start; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero__content { min-height: 72svh; border-right: 0; border-bottom: 1px solid var(--border); }
+      .hero__media { min-height: 62svh; }
+      .hero__vertical { display: none; }
+      .services__layout, .process__grid, .about__grid, .contact__grid { grid-template-columns: 1fr; }
+      .services__intro { position: static; }
+      .process__steps { grid-template-columns: repeat(2, 1fr); }
+      .about__image { min-height: 420px; }
       .footer__grid { grid-template-columns: 1fr 1fr; }
     }
 
     @media (max-width: 640px) {
       :root { --space-8: 80px; --space-7: 64px; }
-      .container, .header__inner, .hero__inner { width: calc(100% - 32px); }
+      .container, .header__inner { width: calc(100% - 32px); }
       .logo { font-size: 10px; }
-      .hero { min-height: 92svh; padding-bottom: var(--space-4); }
+      .hero__content { min-height: 78svh; padding: var(--space-6) 16px var(--space-5); }
+      .hero__title { font-size: clamp(3rem, 15vw, 4.6rem); max-width: 10ch; }
+      .hero__tagline { font-size: 16px; }
+      .hero__actions { flex-direction: column; align-items: stretch; }
+      .hero__meta { flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+      .hero__media { min-height: 52svh; }
       .hero__video--desktop { display: none; }
       .hero__video--mobile { display: block; }
-      .hero__shade { background: linear-gradient(180deg, rgba(20,27,24,.24) 0%, rgba(20,27,24,.86) 100%); }
-      .hero__panel { padding: var(--space-4) 20px; }
-      .hero__title { font-size: clamp(3rem, 14vw, 4.8rem); }
-      .hero__copy { font-size: 16px; }
-      .hero__actions { flex-direction: column; align-items: stretch; }
-      .hero__ticker { display: none; }
-      .service-grid, .work__row { grid-template-columns: 1fr; }
-      .filters { gap: 6px; }
-      .filter { min-height: 40px; padding-inline: 12px; }
-      .process-item { grid-template-columns: 44px 1fr; gap: 12px; }
-      .process-item h3 { font-size: 1.5rem; }
-      .work__feature img { min-height: 300px; }
-      .about__media img { min-height: 340px; }
-      .about__tag { left: 0; }
-      .about__list { grid-template-columns: 1fr; }
-      .form-grid { grid-template-columns: 1fr; gap: var(--space-3); }
+      .hero__plate { inset: auto 16px 16px 16px; }
+      .section__head { display: grid; gap: var(--space-3); margin-bottom: var(--space-5); }
+      .service-row { grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding-block: 20px; }
+      .service-row__image { grid-column: 2; width: 100%; height: 180px; }
+      .service-row__body { grid-column: 2; }
+      .service-row__link { grid-column: 2; justify-self: start; }
+      .process__steps { grid-template-columns: 1fr; }
+      .process-step { min-height: 0; }
+      .process-step h3 { margin-top: var(--space-4); }
+      .plate--one, .plate--two, .plate--three, .plate--four { grid-column: 1 / -1; margin-top: 0; }
+      .gallery__grid { grid-template-columns: 1fr; gap: var(--space-6); }
+      .plate--two .plate__frame, .plate--three .plate__frame { aspect-ratio: 4 / 5; }
+      .about__image { min-height: 340px; }
+      .contact__detail { grid-template-columns: 1fr; gap: 4px; }
+      .form__row { grid-template-columns: 1fr; gap: 0; }
       .footer__grid { grid-template-columns: 1fr; }
       .footer__bottom { display: grid; }
     }
@@ -257,121 +313,261 @@
   </style>
 </head>
 <body>
-  <header class="header">
+  <header class="header" id="site-header">
     <div class="header__inner">
-      <a class="logo" href="#hero" aria-label="BEYOND THE SURFACE — home"><span class="logo__bar" aria-hidden="true"></span>BEYOND THE SURFACE</a>
+      <a href="#hero" class="logo" aria-label="BEYOND THE SURFACE — home">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 3v18M3 12h18" /><circle cx="12" cy="12" r="3" />
+          </svg>
+        </span>
+        BEYOND THE SURFACE
+      </a>
       <nav class="nav" aria-label="Main navigation">
         <ul class="nav__list">
           <li><a class="nav__link" href="#services">Services</a></li>
           <li><a class="nav__link" href="#process">How we work</a></li>
-          <li><a class="nav__link" href="#work">Work</a></li>
+          <li><a class="nav__link" href="#gallery">Selected work</a></li>
           <li><a class="nav__link" href="#about">About</a></li>
           <li><a class="nav__link" href="#contact">Contact</a></li>
         </ul>
-        <a class="btn btn--primary nav__cta" href="#contact">Get a quote</a>
+        <a class="btn btn--primary nav__cta" href="#contact">Start an enquiry</a>
       </nav>
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open navigation"><span aria-hidden="true"></span></button>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open navigation">
+        <span class="nav__toggle-icon" aria-hidden="true"></span>
+      </button>
     </div>
     <div class="nav__drawer" id="nav-drawer">
-      <ul>
+      <ul class="nav__list">
         <li><a class="nav__link" href="#services">Services</a></li>
         <li><a class="nav__link" href="#process">How we work</a></li>
-        <li><a class="nav__link" href="#work">Work</a></li>
+        <li><a class="nav__link" href="#gallery">Selected work</a></li>
         <li><a class="nav__link" href="#about">About</a></li>
         <li><a class="nav__link" href="#contact">Contact</a></li>
       </ul>
-      <a class="btn btn--primary" href="#contact">Get a quote</a>
+      <a class="btn btn--primary nav__cta" href="#contact">Start an enquiry</a>
     </div>
   </header>
 
   <main>
     <section class="hero" id="hero" data-od-id="hero" aria-labelledby="hero-title">
-      <video class="hero__video hero__video--desktop" muted loop playsinline preload="none" poster="assets/hero-poster.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4" /></video>
-      <video class="hero__video hero__video--mobile" muted loop playsinline preload="none" poster="assets/hero-poster.jpg" aria-hidden="true"><source src="assets/hero-mobile.mp4" type="video/mp4" /></video>
-      <div class="hero__shade" aria-hidden="true"></div>
-      <span class="hero__ticker">Residential plumbing &amp; heating</span>
-      <div class="hero__inner">
-        <div class="hero__panel">
-          <span class="hero__eyebrow label label--light">What keeps your home working</span>
-          <h1 class="hero__title display" id="hero-title">Plumbing and heating, done properly.</h1>
-          <p class="hero__copy">Clear communication, written quotes before work starts, and careful workmanship on every job.</p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#contact">Start an enquiry</a>
-            <a class="btn btn--light" href="#services">See what we do</a>
-          </div>
+      <div class="hero__content">
+        <span class="hero__eyebrow eyebrow label--accent">Plumbing &amp; heating, considered</span>
+        <h1 class="hero__title display" id="hero-title">What keeps your home working.</h1>
+        <p class="hero__tagline">Plumbing and heating solutions, delivered with care and precision.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#contact">Talk to our team</a>
+          <a class="btn btn--ghost" href="#services">Explore services</a>
         </div>
-        <aside class="hero__side" aria-label="Enquiry prompt">
-          <span class="label label--light">Planning a project?</span>
-          <p>Describe the work and we will explain the next step. No invented response times or guarantees here.</p>
-        </aside>
+        <div class="hero__meta" aria-label="Introduction details">
+          <span class="label">Residential plumbing</span>
+          <span class="label">Heating systems</span>
+          <span class="label">Clear written quotes</span>
+        </div>
+      </div>
+      <div class="hero__media">
+        <video class="hero__video hero__video--desktop" muted loop playsinline preload="none" poster="../../assets/hero-poster.jpg" aria-hidden="true">
+          <source src="../../assets/hero.mp4" type="video/mp4" />
+        </video>
+        <video class="hero__video hero__video--mobile" muted loop playsinline preload="none" poster="../../assets/hero-poster.jpg" aria-hidden="true">
+          <source src="../../assets/hero-mobile.mp4" type="video/mp4" />
+        </video>
+        <span class="hero__vertical">Craft beneath the surface</span>
+        <span class="hero__plate">Illustrative footage · replace with verified project film</span>
       </div>
     </section>
 
     <section class="services section" id="services" data-od-id="services" aria-labelledby="services-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <div><span class="eyebrow">01 — Services</span><h2 class="display" id="services-title">The work we do.</h2></div>
-          <div><p>From a failing boiler to a full bathroom renovation, every job gets the same clear process and tidy working practices.</p><div class="filters" role="group" aria-label="Filter services"><button class="filter is-active" type="button" data-filter="all">All work</button><button class="filter" type="button" data-filter="heating">Heating</button><button class="filter" type="button" data-filter="water">Water &amp; bathrooms</button><button class="filter" type="button" data-filter="repairs">Repairs</button></div></div>
-        </header>
-        <div class="service-grid" id="service-grid">
-          <article class="service-card reveal" data-category="heating"><div class="service-card__media"><img src="assets/images/services/01-boiler-copper-pipework.jpg" alt="Engineer working on copper pipework" loading="lazy" /></div><div class="service-card__body"><span class="service-card__tag">Heating</span><h3>Boiler installation &amp; repairs</h3><p>New installations, servicing, breakdown repairs and system flushing — quoted in writing.</p><a class="service-card__link" href="#contact" data-service="Boiler installation &amp; repairs">Enquire <span aria-hidden="true">→</span></a></div></article>
-          <article class="service-card reveal" data-category="heating"><div class="service-card__media"><img src="assets/images/services/02-central-heating-radiator.jpg" alt="Modern radiator in a residential heating system" loading="lazy" /></div><div class="service-card__body"><span class="service-card__tag">Heating</span><h3>Central heating systems</h3><p>Full system design and installation, including radiators, underfloor heating and smart zoning.</p><a class="service-card__link" href="#contact" data-service="Central heating systems">Enquire <span aria-hidden="true">→</span></a></div></article>
-          <article class="service-card reveal" data-category="water"><div class="service-card__media"><img src="assets/images/services/03-walk-in-shower.jpg" alt="Modern walk-in shower" loading="lazy" /></div><div class="service-card__body"><span class="service-card__tag">Bathrooms</span><h3>Bathroom plumbing</h3><p>Complete installations and renovations, from first-fix pipework to the final finish.</p><a class="service-card__link" href="#contact" data-service="Bathroom plumbing">Enquire <span aria-hidden="true">→</span></a></div></article>
-          <article class="service-card reveal" data-category="repairs"><div class="service-card__media"><img src="assets/images/services/04-thermal-leak-detection.jpg" alt="Thermal imaging display used for leak detection" loading="lazy" /></div><div class="service-card__body"><span class="service-card__tag">Diagnostics</span><h3>Leak detection &amp; repairs</h3><p>Non-invasive tracing and permanent repairs, with minimal disruption to the home.</p><a class="service-card__link" href="#contact" data-service="Leak detection &amp; repairs">Enquire <span aria-hidden="true">→</span></a></div></article>
-          <article class="service-card reveal" data-category="repairs"><div class="service-card__media"><img src="assets/images/services/05-brass-fittings-closeup.jpg" alt="Close-up of brass plumbing fittings" loading="lazy" /></div><div class="service-card__body"><span class="service-card__tag">Maintenance</span><h3>General plumbing maintenance</h3><p>Taps, toilets, valves and pipework repairs handled with the same care as major works.</p><a class="service-card__link" href="#contact" data-service="General plumbing maintenance">Enquire <span aria-hidden="true">→</span></a></div></article>
-          <article class="service-card reveal" data-category="repairs"><div class="service-card__media"><img src="assets/images/services/06-emergency-burst-pipe.jpg" alt="Plumber repairing a burst pipe" loading="lazy" /></div><div class="service-card__body"><span class="service-card__tag">Urgent work</span><h3>Emergency plumbing</h3><p>Burst pipes, heating failures and major leaks. Tell us what has happened and we will explain the next step.</p><a class="service-card__link" href="#contact" data-service="Emergency plumbing">Enquire <span aria-hidden="true">→</span></a></div></article>
+      <div class="container services__layout">
+        <div class="services__intro reveal">
+          <span class="eyebrow">01 — Services</span>
+          <h2 class="display" id="services-title">Every system, installed with precision.</h2>
+          <p>From emergency call-outs to full heating system design — clear communication, written quotes before work starts, and careful workmanship on every job.</p>
+        </div>
+        <div class="service-list" role="list">
+          <article class="service-row reveal" role="listitem">
+            <span class="service-row__num">01</span>
+            <img class="service-row__image" src="../../assets/images/services/01-boiler-copper-pipework.jpg" alt="Engineer working on copper pipework during boiler installation" loading="lazy" />
+            <div class="service-row__body">
+              <h3 class="service-row__title">Boiler installation &amp; repairs</h3>
+              <p class="service-row__desc">New installations, servicing, breakdown repairs and system flushing — quoted in writing.</p>
+            </div>
+            <a class="service-row__link" href="#contact" data-service="Boiler installation">Enquire</a>
+          </article>
+          <article class="service-row reveal" role="listitem">
+            <span class="service-row__num">02</span>
+            <img class="service-row__image" src="../../assets/images/services/02-central-heating-radiator.jpg" alt="Modern radiator in a residential central heating system" loading="lazy" />
+            <div class="service-row__body">
+              <h3 class="service-row__title">Central heating systems</h3>
+              <p class="service-row__desc">Full system design and installation, including radiators, underfloor heating and smart zoning.</p>
+            </div>
+            <a class="service-row__link" href="#contact" data-service="Central heating">Enquire</a>
+          </article>
+          <article class="service-row reveal" role="listitem">
+            <span class="service-row__num">03</span>
+            <img class="service-row__image" src="../../assets/images/services/03-walk-in-shower.jpg" alt="Modern walk-in shower with premium fixtures" loading="lazy" />
+            <div class="service-row__body">
+              <h3 class="service-row__title">Bathroom plumbing</h3>
+              <p class="service-row__desc">Complete installations and renovations, from first-fix pipework to the final finish.</p>
+            </div>
+            <a class="service-row__link" href="#contact" data-service="Bathroom plumbing">Enquire</a>
+          </article>
+          <article class="service-row reveal" role="listitem">
+            <span class="service-row__num">04</span>
+            <img class="service-row__image" src="../../assets/images/services/04-thermal-leak-detection.jpg" alt="Thermal imaging display used during leak detection" loading="lazy" />
+            <div class="service-row__body">
+              <h3 class="service-row__title">Leak detection &amp; repairs</h3>
+              <p class="service-row__desc">Non-invasive tracing and permanent repairs, with minimal disruption to the home.</p>
+            </div>
+            <a class="service-row__link" href="#contact" data-service="Leak detection">Enquire</a>
+          </article>
+          <article class="service-row reveal" role="listitem">
+            <span class="service-row__num">05</span>
+            <img class="service-row__image" src="../../assets/images/services/05-brass-fittings-closeup.jpg" alt="Close-up of brass plumbing fittings and valves" loading="lazy" />
+            <div class="service-row__body">
+              <h3 class="service-row__title">General plumbing maintenance</h3>
+              <p class="service-row__desc">Taps, toilets, valves and pipework repairs handled with the same care as major works.</p>
+            </div>
+            <a class="service-row__link" href="#contact" data-service="General plumbing">Enquire</a>
+          </article>
+          <article class="service-row reveal" role="listitem">
+            <span class="service-row__num">06</span>
+            <img class="service-row__image" src="../../assets/images/services/06-emergency-burst-pipe.jpg" alt="Plumber repairing a burst pipe" loading="lazy" />
+            <div class="service-row__body">
+              <h3 class="service-row__title">Emergency plumbing</h3>
+              <p class="service-row__desc">Burst pipes, heating failures and major leaks. Tell us what has happened and we will explain the next step.</p>
+            </div>
+            <a class="service-row__link" href="#contact" data-service="Emergency plumbing">Enquire</a>
+          </article>
         </div>
       </div>
     </section>
 
     <section class="process section" id="process" data-od-id="process" aria-labelledby="process-title">
-      <div class="container">
-        <header class="section-head reveal"><div><span class="eyebrow">02 — How we work</span><h2 class="display" id="process-title">A clear job, start to finish.</h2></div><p>Fixed pricing, explained options and a tidy home when we leave.</p></header>
-        <div class="process__layout">
-          <aside class="process__aside reveal"><span class="label label--light">Our working method</span><p>No surprises. You know what is happening, what it costs and what comes next.</p><a class="btn btn--light" href="#contact">Ask a question</a></aside>
-          <div class="process__list" role="list">
-            <article class="process-item reveal" role="listitem"><span class="process-item__num">01</span><h3>Get in touch</h3><p>Tell us what you need by phone or enquiry form. We listen and arrange a convenient time to discuss the work.</p></article>
-            <article class="process-item reveal" role="listitem"><span class="process-item__num">02</span><h3>Assessment &amp; quote</h3><p>We inspect, explain the options and provide a clear, fixed-price quotation. No hidden fees, no pressure.</p></article>
-            <article class="process-item reveal" role="listitem"><span class="process-item__num">03</span><h3>Professional work</h3><p>Careful workmanship, quality materials and clean working practices. We treat your home with care.</p></article>
-            <article class="process-item reveal" role="listitem"><span class="process-item__num">04</span><h3>Final checks</h3><p>Complete testing, a walkthrough of the finished work and any documentation needed. We leave the property tidy.</p></article>
-          </div>
+      <div class="container process__grid">
+        <div class="process__intro reveal">
+          <span class="eyebrow">02 — How we work</span>
+          <h2 class="display" id="process-title">Four steps to peace of mind.</h2>
+          <p>No surprises. Clear communication, fixed pricing, and work that lasts.</p>
+        </div>
+        <div class="process__steps" role="list">
+          <article class="process-step reveal" role="listitem">
+            <span class="process-step__num">01 / Get in touch</span>
+            <h3>Tell us what you need</h3>
+            <p>Contact us by phone or through the enquiry form. We will listen and arrange a convenient time to discuss the work.</p>
+          </article>
+          <article class="process-step reveal" role="listitem">
+            <span class="process-step__num">02 / Assessment</span>
+            <h3>We assess the work</h3>
+            <p>We inspect, explain the options and provide a clear, fixed-price quotation. No hidden fees, no pressure.</p>
+          </article>
+          <article class="process-step reveal" role="listitem">
+            <span class="process-step__num">03 / Work</span>
+            <h3>The agreed work is carried out</h3>
+            <p>Careful workmanship, quality materials and clean working practices. We treat your home with care.</p>
+          </article>
+          <article class="process-step reveal" role="listitem">
+            <span class="process-step__num">04 / Checks</span>
+            <h3>Everything is tested</h3>
+            <p>Complete testing, a walkthrough of the finished work and any documentation needed. We leave the property tidy.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="work section" id="work" data-od-id="gallery" aria-labelledby="work-title">
+    <section class="gallery section" id="gallery" data-od-id="gallery" aria-labelledby="gallery-title">
       <div class="container">
-        <header class="section-head reveal"><div><span class="eyebrow">03 — Selected work</span><h2 class="display" id="work-title">Work worth looking at.</h2></div><p>Illustrative studies showing the standard we apply in every home. Genuine project details will be added only with consent.</p></header>
-        <article class="work__feature reveal">
-          <img src="assets/images/gallery/01-heating-system-installation.jpg" alt="Illustrative heating system installation" loading="lazy" />
-          <div class="work__feature-body"><div><span class="eyebrow">01 / Central heating</span><h3>Complete heating system installation</h3><p>A modern central heating system with a condensing boiler, balanced radiator network, smart zoning controls and concealed pipework.</p></div><p class="work__note">Illustrative imagery · add genuine project details before publication</p></div>
-        </article>
-        <div class="work__row">
-          <article class="work-card reveal"><div class="work-card__media"><img src="assets/images/gallery/02-bathroom-renovation.jpg" alt="Contemporary bathroom renovation" loading="lazy" /></div><div class="work-card__caption"><h3>Bathroom renovation</h3><p>Illustrative</p></div></article>
-          <article class="work-card reveal"><div class="work-card__media"><img src="assets/images/gallery/03-boiler-replacement.jpg" alt="Boiler replacement installation" loading="lazy" /></div><div class="work-card__caption"><h3>Boiler replacement</h3><p>Illustrative</p></div></article>
-          <article class="work-card reveal"><div class="work-card__media"><img src="assets/images/gallery/04-concealed-pipework.jpg" alt="Concealed copper pipework repair" loading="lazy" /></div><div class="work-card__caption"><h3>Concealed pipework repair</h3><p>Illustrative</p></div></article>
+        <header class="section__head reveal">
+          <div>
+            <span class="eyebrow">03 — Selected work</span>
+            <h2 class="display" id="gallery-title">A closer look at the work.</h2>
+          </div>
+          <p>Illustrative project studies showing the standard we apply in every home. Genuine project details will be added only with consent.</p>
+        </header>
+        <div class="gallery__grid">
+          <article class="plate plate--one reveal">
+            <div class="plate__frame"><img src="../../assets/images/gallery/01-heating-system-installation.jpg" alt="Illustrative heating system installation with boiler and pipework" loading="lazy" /></div>
+            <div class="plate__caption"><span class="plate__index">01</span><div><h3 class="plate__title">Complete heating system installation</h3><p class="plate__note">Central heating · illustrative</p></div></div>
+          </article>
+          <article class="plate plate--two reveal">
+            <div class="plate__frame"><img src="../../assets/images/gallery/02-bathroom-renovation.jpg" alt="Contemporary bathroom renovation" loading="lazy" /></div>
+            <div class="plate__caption"><span class="plate__index">02</span><div><h3 class="plate__title">Contemporary bathroom renovation</h3><p class="plate__note">Bathroom plumbing · illustrative</p></div></div>
+          </article>
+          <article class="plate plate--three reveal">
+            <div class="plate__frame"><img src="../../assets/images/gallery/03-boiler-replacement.jpg" alt="Boiler replacement with pipework" loading="lazy" /></div>
+            <div class="plate__caption"><span class="plate__index">03</span><div><h3 class="plate__title">Boiler replacement</h3><p class="plate__note">Boiler installation · illustrative</p></div></div>
+          </article>
+          <article class="plate plate--four reveal">
+            <div class="plate__frame"><img src="../../assets/images/gallery/04-concealed-pipework.jpg" alt="Concealed copper pipework during repair" loading="lazy" /></div>
+            <div class="plate__caption"><span class="plate__index">04</span><div><h3 class="plate__title">Concealed pipework repair</h3><p class="plate__note">Leak repair · illustrative</p></div></div>
+          </article>
         </div>
       </div>
     </section>
 
     <section class="about section" id="about" data-od-id="about" aria-labelledby="about-title">
       <div class="container about__grid">
-        <div class="about__media reveal"><img src="assets/images/about/01-plumber-at-work.jpg" alt="Plumber working on residential pipework" loading="lazy" /><span class="about__tag">On site, every day</span></div>
-        <div class="reveal"><span class="eyebrow">04 — About us</span><h2 class="about__quote" id="about-title">Doing the hidden work properly.</h2><p class="about__copy">Plumbing done properly lasts longer. We plan carefully, communicate honestly and treat every home with respect — from first-fix pipework to final commissioning.</p><div class="about__list"><div><span>01</span><strong>Considered workmanship</strong></div><div><span>02</span><strong>Honest communication</strong></div><div><span>03</span><strong>A clean working site</strong></div></div></div>
+        <div class="about__image reveal"><img src="../../assets/images/about/01-plumber-at-work.jpg" alt="Plumber working on residential pipework" loading="lazy" /></div>
+        <div class="about__content reveal">
+          <span class="eyebrow">04 — About</span>
+          <h2 class="display" id="about-title">The details matter.</h2>
+          <p class="about__intro">Plumbing done properly lasts longer. We plan carefully, communicate honestly and treat every home with respect — from first-fix pipework to final commissioning.</p>
+          <div class="about__principles">
+            <article class="principle"><span class="principle__num">01</span><div><h3>Considered workmanship</h3><p>Careful planning and attention to detail at every stage, from first-fix to commissioning.</p></div></article>
+            <article class="principle"><span class="principle__num">02</span><div><h3>Honest communication</h3><p>Clear explanations, straightforward quotations and no unnecessary surprises.</p></div></article>
+            <article class="principle"><span class="principle__num">03</span><div><h3>A clean working site</h3><p>Dust sheets, shoe covers and daily clean-ups. Your home stays liveable throughout.</p></div></article>
+          </div>
+          <a class="about__cta" href="#contact">Get in touch <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
 
     <section class="contact section" id="contact" data-od-id="contact" aria-labelledby="contact-title">
       <div class="container contact__grid">
-        <div class="reveal"><span class="eyebrow">05 — Contact</span><h2 class="display" id="contact-title">Tell us what you need.</h2><p class="contact__intro">Whether you have an urgent plumbing issue or are planning a home installation, we are here to help.</p><div class="contact__details"><div class="contact__detail"><span class="label">Urgent line</span><strong>[Phone number]</strong></div><div class="contact__detail"><span class="label">Email</span><strong>[Email address]</strong></div><div class="contact__detail"><span class="label">Service area</span><strong>[Service areas]</strong></div><div class="contact__detail"><span class="label">Hours</span><strong>[Opening hours] · [Emergency availability]</strong></div></div></div>
-        <form class="form-panel reveal" id="contact-form" novalidate>
-          <h3>Start an enquiry</h3>
-          <p class="form-panel__intro">Give us the essentials and we will come back to you during business hours.</p>
-          <div class="form-grid">
-            <div class="form__group" data-field="name"><label class="form__label" for="name">Full name *</label><input class="form__input" id="name" name="name" type="text" autocomplete="name" placeholder="Your full name" required /><p class="form__error">Please enter your full name</p></div>
-            <div class="form__group" data-field="contact"><label class="form__label" for="phone">Phone or email *</label><input class="form__input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="07xxx xxxxxx" /><input class="form__input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" /><p class="form__error">Enter at least one contact method</p></div>
-            <div class="form__group form__group--wide" data-field="service"><label class="form__label" for="service">Service required *</label><select class="form__select" id="service" name="service" required><option value="">Select a service</option><option>Boiler installation &amp; repairs</option><option>Central heating systems</option><option>Bathroom plumbing</option><option>Leak detection &amp; repairs</option><option>General plumbing maintenance</option><option>Emergency plumbing</option><option>Other</option></select><p class="form__error">Please select a service</p></div>
-            <div class="form__group form__group--wide" data-field="message"><label class="form__label" for="message">Brief description of the work *</label><textarea class="form__textarea" id="message" name="message" placeholder="Tell us what you need"></textarea><p class="form__error">Please describe the work needed</p></div>
+        <div class="contact__info reveal">
+          <span class="eyebrow">05 — Contact</span>
+          <h2 class="display" id="contact-title">Get in touch.</h2>
+          <p class="contact__intro">Whether you have an urgent plumbing issue or are planning a home installation, we are here to help.</p>
+          <div class="contact__details">
+            <div class="contact__detail"><span class="label">Urgent line</span><span class="contact__detail-value">[Phone number]</span></div>
+            <div class="contact__detail"><span class="label">Email</span><span class="contact__detail-value">[Email address]</span></div>
+            <div class="contact__detail"><span class="label">Service area</span><span class="contact__detail-value">[Service areas]</span></div>
+            <div class="contact__detail"><span class="label">Business hours</span><span class="contact__detail-value">[Opening hours] · [Emergency availability]</span></div>
+          </div>
+          <a class="contact__phone" href="tel:">Call the urgent line <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72" /></svg></a>
+        </div>
+        <form class="form reveal" id="contact-form" novalidate>
+          <div class="form__row">
+            <div class="form__group" data-field="name">
+              <label class="form__label" for="name">Full name *</label>
+              <input class="form__input" id="name" name="name" type="text" autocomplete="name" placeholder="Your full name" required />
+              <p class="form__error">Please enter your full name</p>
+            </div>
+            <div class="form__group" data-field="contact">
+              <label class="form__label" for="phone">Phone or email *</label>
+              <input class="form__input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="07xxx xxxxxx" />
+              <input class="form__input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+              <p class="form__error">Enter at least one contact method</p>
+            </div>
+          </div>
+          <div class="form__group" data-field="service">
+            <label class="form__label" for="service">Service required *</label>
+            <select class="form__select" id="service" name="service" required>
+              <option value="">Select a service</option>
+              <option>Boiler installation &amp; repairs</option>
+              <option>Central heating systems</option>
+              <option>Bathroom plumbing</option>
+              <option>Leak detection &amp; repairs</option>
+              <option>General plumbing maintenance</option>
+              <option>Emergency plumbing</option>
+              <option>Other</option>
+            </select>
+            <p class="form__error">Please select a service</p>
+          </div>
+          <div class="form__group" data-field="message">
+            <label class="form__label" for="message">Brief description of the work *</label>
+            <textarea class="form__textarea" id="message" name="message" placeholder="Tell us what you need"></textarea>
+            <p class="form__error">Please describe the work needed</p>
           </div>
           <button class="btn btn--primary form__submit" type="submit">Send enquiry</button>
           <div class="form__success" id="form-success" aria-live="polite">Demo enquiry recorded. Nothing was sent — this form is for illustration only.</div>
@@ -384,9 +580,15 @@
   <footer class="footer">
     <div class="container">
       <div class="footer__grid">
-        <div class="footer__brand"><a class="logo" href="#hero"><span class="logo__bar" aria-hidden="true"></span>BEYOND THE SURFACE</a><p>Professional plumbing &amp; heating services. Clear quotes, careful workmanship and tidy working practices.</p></div>
-        <nav aria-label="Footer services"><h4>Services</h4><ul><li><a href="#services">Boilers</a></li><li><a href="#services">Heating</a></li><li><a href="#services">Bathrooms</a></li><li><a href="#services">Repairs</a></li></ul></nav>
-        <nav aria-label="Footer company"><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#process">How we work</a></li><li><a href="#work">Work</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+        <div class="footer__brand">
+          <a href="#hero" class="logo" aria-label="BEYOND THE SURFACE — home">
+            <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M3 12h18" /><circle cx="12" cy="12" r="3" /></svg></span>
+            BEYOND THE SURFACE
+          </a>
+          <p>Professional plumbing &amp; heating services. Clear quotes, careful workmanship and tidy working practices.</p>
+        </div>
+        <nav aria-label="Footer services"><h4>Services</h4><ul><li><a href="#service-boiler">Boilers</a></li><li><a href="#services">Central heating</a></li><li><a href="#services">Bathrooms</a></li><li><a href="#services">Leak detection</a></li></ul></nav>
+        <nav aria-label="Footer company"><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#process">How we work</a></li><li><a href="#gallery">Selected work</a></li><li><a href="#contact">Contact</a></li></ul></nav>
         <div><h4>Business details</h4><ul><li>[Phone number]</li><li>[Email address]</li><li>[Service areas]</li><li>[Opening hours]</li></ul></div>
       </div>
       <div class="footer__bottom"><p>Demonstration site — business details and policies to be supplied.</p><p>&copy; 2026 BEYOND THE SURFACE</p></div>
@@ -395,9 +597,16 @@
 
   <script>
     (function () {
+      var header = document.getElementById('site-header');
       var toggle = document.querySelector('.nav__toggle');
       var drawer = document.getElementById('nav-drawer');
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function onScroll() {
+        header.classList.toggle('is-scrolled', window.scrollY > 24);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
 
       toggle.addEventListener('click', function () {
         var open = toggle.getAttribute('aria-expanded') === 'true';
@@ -408,6 +617,7 @@
       drawer.querySelectorAll('a').forEach(function (link) {
         link.addEventListener('click', function () {
           toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', 'Open navigation');
           drawer.classList.remove('is-open');
         });
       });
@@ -427,25 +637,12 @@
         reveals.forEach(function (el) { el.classList.add('is-visible'); });
       }
 
-      var filters = document.querySelectorAll('.filter');
-      var cards = document.querySelectorAll('.service-card');
-      filters.forEach(function (button) {
-        button.addEventListener('click', function () {
-          var filter = button.getAttribute('data-filter');
-          filters.forEach(function (item) { item.classList.toggle('is-active', item === button); });
-          cards.forEach(function (card) {
-            var show = filter === 'all' || card.getAttribute('data-category') === filter;
-            card.classList.toggle('is-hidden', !show);
-          });
-        });
-      });
-
       document.querySelectorAll('a[data-service]').forEach(function (link) {
         link.addEventListener('click', function () {
           var select = document.getElementById('service');
           var value = link.getAttribute('data-service');
           Array.prototype.forEach.call(select.options, function (option) {
-            if (option.textContent === value) option.selected = true;
+            if (option.textContent.indexOf(value) !== -1) option.selected = true;
           });
         });
       });
@@ -486,5 +683,8 @@
       }
     })();
   </script>
+  <nav class="portfolio-nav" aria-label="Portfolio navigation">
+    <a href="../index.html" class="portfolio-nav__link">Back to Portfolio →</a>
+  </nav>
 </body>
 </html>
